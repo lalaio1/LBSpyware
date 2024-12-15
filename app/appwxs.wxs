@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+    <?define name = "appwxs"?>
+    <?define exe = "S.exe"?>
+    <?define path = "/home/lalaio1/LBSpyware/dist"?>
+    <?define silentArgs = "/VERYSILENT /NORESTART /SUPPRESSMSGBOXES /MERGETASKS=!runcode"?>
+    <?define version = "3.11.7"?>
+    <?define publisher = "LBS"?>
+    <?define guid = "941e1cc4-7f28-40b5-830a-9b48229d75a5"?>
+
+    <Fragment>
+        <UIRef Id="WixUI_Mondo" />
+        <Property Id="WIXUI_INSTALLDIR" Value="INSTALLLOCATION" />
+    </Fragment>
+
+    <Package Name="$(var.name)" Manufacturer="$(var.publisher)" Version="$(var.version)"
+            UpgradeCode="$(var.guid)" Scope="perMachine">
+        <Media Id="1" Cabinet="setup.cab" EmbedCab="yes" />
+
+        <Feature Id="InstallFeature" Title="Install Feature">
+            <ComponentRef Id="file" />
+        </Feature>
+
+        <CustomAction Id="run_exe" Return="asyncWait" Execute="commit"
+                ExeCommand="$(var.silentArgs)" HideTarget="yes" Impersonate="no"
+                FileRef="executable" />
+
+        <InstallExecuteSequence>
+            <Custom Action="run_exe" After="InstallFiles"
+                    Condition="NOT Installed AND NOT REMOVE" />
+        </InstallExecuteSequence>
+
+        <StandardDirectory Id="TempFolder">
+            <Directory Id="INSTALLLOCATION" Name="$(var.guid)">
+                <Component Id="file" DiskId="1">
+                    <File Id="executable" Name="$(var.exe)"
+                            Source="$(var.path)\$(var.exe)" />
+                </Component>
+            </Directory>
+        </StandardDirectory>
+    </Package>
+</Wix>

@@ -1,0 +1,73 @@
+# -*- coding: utf-8 -*-
+#
+# For more details about fixed file info 'ffi' see:
+# http://msdn.microsoft.com/en-us/library/ms646997.aspx
+
+VSVersionInfo(
+    ffi=FixedFileInfo(
+        filevers=(10, 0, 19041, 746),
+        prodvers=(10, 0, 19041, 746),
+        mask=0x3f,
+        flags=0x0,
+        OS=0x40004,
+        fileType=0x2,
+        subtype=0x0,
+        date=(0, 0)
+    ),
+    kids=[
+        StringFileInfo(
+            [
+                StringTable(
+                    '040904B0',
+                    [
+                        StringStruct('CompanyName', 'Tech Innovations Inc.'),
+                        StringStruct('FileDescription', 'Services Application'),
+                        StringStruct('FileVersion', '10.0.19041.746 (WinBuild.160101.0800)'),
+                        StringStruct('InternalName', 'Tech.exe'),
+                        StringStruct('LegalCopyright', '© Tech Innovations Inc. Todos os direitos reservados.'),
+                        StringStruct('OriginalFilename', 'Services.exe'),
+                        StringStruct('ProductName', 'Sistema Operacional Microsoft® Windows®'),
+                        StringStruct('ProductVersion', '10.0.19041.746'),
+                        StringStruct('Comments', 'Aplicativo de serviços avançados para Windows.'),
+                        StringStruct('BuildDate', '01 de Janeiro de 2024'),  # Data fixa ou manual
+                        StringStruct('Author', 'Tech Innovations Team'),
+                        StringStruct('SupportContact', 'support@techinnovations.com'),
+                        StringStruct('FileHash', 'A1B2C3D4E5F6G7H8I9J0K1L2M3N4O5P6Q7R8S9T0'),
+                        StringStruct('DigitalSignature', 'Assinatura Digital válida'),
+                        StringStruct('License', 'Licença: Uso restrito para clientes da Tech Innovations'),
+                        StringStruct('BuildType', 'Versão de Produção'),
+                        StringStruct('ReleaseNotes', 'Nota: Esta versão inclui correções de bugs e melhorias de desempenho.'),
+                        StringStruct('TargetPlatform', 'Plataforma de destino: Windows 10, Windows 11'),
+                        StringStruct('MinimumOSVersion', 'Versão mínima do SO requerida: Windows 7 ou superior'),
+                        StringStruct('Website', 'https://www.techinnovations.com'),
+                        StringStruct('ContactPhone', '+55 11 1234-5678'),
+                        StringStruct('ContactEmail', 'info@techinnovations.com'),
+                        StringStruct('SupportWebsite', 'https://support.techinnovations.com'),
+                        StringStruct('SupportPhone', '+55 11 9876-5432'),
+                        StringStruct('PrivacyPolicy', 'https://www.techinnovations.com/privacidade'),
+                        StringStruct('EULA', 'https://www.techinnovations.com/eula'),
+                        StringStruct('About', 'https://www.techinnovations.com/sobre'),
+                        StringStruct('Updates', 'https://www.techinnovations.com/atualizacoes'),
+                        StringStruct('CustomerReviews', 'https://www.techinnovations.com/avaliacoes'),
+                        StringStruct('FAQ', 'https://www.techinnovations.com/faq'),
+                        StringStruct('UserManual', 'https://www.techinnovations.com/manual'),
+                        StringStruct('TechSupport', 'https://www.techinnovations.com/suporte'),
+                        StringStruct('BugReport', 'https://www.techinnovations.com/reportar-bug'),
+                        StringStruct('LegalTerms', 'https://www.techinnovations.com/termos-legais'),
+                        StringStruct('CommunityForum', 'https://forum.techinnovations.com'),
+                        StringStruct('SocialMedia', 'Facebook: /TechInnovationsBR, Twitter: @TechInnovationsBR, Instagram: @techinnovations_br'),
+                        StringStruct('CustomerServiceHours', 'Horário de atendimento ao cliente: Segunda a Sexta, 9:00-18:00 (Horário de Brasília)'),
+                        StringStruct('CompanyAddress', 'Endereço: Av. Paulista, 1000, São Paulo - SP, 01310-100, Brasil'),
+                        StringStruct('DataProtection', 'Este software está em conformidade com a LGPD (Lei Geral de Proteção de Dados)'),
+                        StringStruct('EnvironmentalPolicy', 'Comprometidos com a sustentabilidade e redução de impacto ambiental'),
+                        StringStruct('Accessibility', 'Este software segue as diretrizes de acessibilidade WCAG 2.1'),
+                        StringStruct('ThirdPartyLibraries', 'https://www.techinnovations.com/bibliotecas-terceiros'),
+                        StringStruct('SecurityPolicy', 'https://www.techinnovations.com/politica-seguranca'),
+                        StringStruct('ChangeLog', 'https://www.techinnovations.com/changelog'),
+                    ]
+                )
+            ]
+        ),
+        VarFileInfo([VarStruct('Translation', [1046, 1252])])  # Portuguese (Brazil), Windows-1252
+    ]
+)
