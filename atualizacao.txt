@@ -1,0 +1,66 @@
+configuração de Bind do executavel.
+como vai funcionar?
+
+o script vai perguntar o usuario 
+[?] Bind (y/n)
+
+====Y====
+Script pede ao usuario o caminho 
+O script checa se o caminho e valido 
+O script pega esse caminho valido, extrai o icone dele usando o metodo que o Lico extrator usa
+
+pega o nome do arquivo do caminho
+pega o .ico do arquivo 
+tenta pegar o arquivo de version (se nao tiver usa o padrão do script)
+
+coloca tudo no builder para criar o executavel 
+
+
+
+
+Sistema de token reserva,
+
+caso o token principal de algum erro ter outros tokens reservas
+
+
+
+comandos de trla como brilh0
+
+opção de full e simpoll 
+
+a op full e de todos os comandos 
+a op simpol e com poucos comandos uteis e basicos para menor detecção (detecção quase nula)
+pocivel script para opção simpoll:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Live Em tempo real:
+
+
+1. LBS testa a conexção com o ip do servidor <o LBS envia ao servidor a conexção com uma hash para validar que e veridico>
+2. Servidor Valida e aceita a conexção
+3. Servidor abre um site http para a mostragem de tela 
+4. O LBS envia o link para os usuarios para poderem ver a tela dele 
+5. O envio de audio da tela e do microfone do usuario para o servidor tambem e permitido
+
+Pode ter alguns comandos basicos como clicar na tela, digitar, jogar arquivos la dentro, web console (tipo o do cockpit)
+: informações 
+porta 1935 (UPD)
+servidor (python) ./server/
