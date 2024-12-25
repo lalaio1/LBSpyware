@@ -72,4 +72,3 @@ def dotnet():
 
         except FileNotFoundError:
             Write.Print("[-] Erro: SDK do .NET não encontrado após a instalação.\n[i] Tente Reiniciar os terminais\n", Colors.red_to_purple, interval=0.001)
-

@@ -5,6 +5,9 @@
 ### ⚠ Aviso2:
 > Esta ferramenta ainda está em fase de testes (Beta).
 
+### ⚠ Aviso3:
+> A ferramenta era usada pelo grupo Albanian Runters (familia albanesa), ainda nao esta pronta para o uso em ambientes que a ferramenta e essencial
+
 --- 
 
 ### 💉 Dependências:

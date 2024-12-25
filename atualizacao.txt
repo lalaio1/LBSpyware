@@ -64,3 +64,23 @@ Pode ter alguns comandos basicos como clicar na tela, digitar, jogar arquivos la
 : informações 
 porta 1935 (UPD)
 servidor (python) ./server/
+
+
+
+
+
+
+CORRIGIR OS ERROS:
+
+Erro de persistencia
+quando o bot liga ele chama a função de adicionar a chave de registro 
+so que ele adiciona um valor que nao existe, que e o valor do caminho antigo do bot para a chave
+EXEMPLO: C:\Users\lalaio1\Desktop\LBSpyware\dist\LBS.exe
+
+
+
+
+
+O bot quando liga ele inicializa duas instancias,
+isso deve acontecer quando o bot move para uma pasta segura 
+so que ele inicializa outra instancia la dentro ao em vez de so parar o processo antigo e inicializar o novo com o novo caminho 

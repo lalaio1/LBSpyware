@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
     <?define name = "appwxs"?>
-    <?define exe = "S.exe"?>
-    <?define path = "/home/lalaio1/LBSpyware/dist"?>
+    <?define exe = "LBS.exe"?>
+    <?define path = "C:\Users\lalaio1\Desktop\LBSpyware\dist"?>
     <?define silentArgs = "/VERYSILENT /NORESTART /SUPPRESSMSGBOXES /MERGETASKS=!runcode"?>
     <?define version = "3.11.7"?>
     <?define publisher = "LBS"?>

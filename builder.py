@@ -143,7 +143,7 @@ def main():
     print_deintro()
 
 def compile_script(nome_exe, icon_option, script):
-    upx_compression = Write.Input(f'{Colors.red}[{Colors.white}?{Colors.red}] Isso deixa o executavel mais detectavel, e deixa o executavel menos pesado\n{Colors.red}[{Colors.white}?{Colors.red}] Deseja compactar com UPX? (y/n)\n{Colors.reset}-> ')
+    upx_compression = input(f'{Colors.red}[{Colors.white}i{Colors.red}] Isso deixa o executavel mais detectavel, e deixa o executavel menos pesado\n{Colors.red}[{Colors.white}?{Colors.red}] Deseja compactar com UPX? (y/n)\n{Colors.reset}-> ')
 
     pyinstaller_args = [
         'pyinstaller', '--onefile', '--noconsole', '--clean', '--noconfirm',
@@ -179,6 +179,10 @@ def manage_msi(nome_exe):
         Write.Print(f"[!] Modificando data de modificação\n", Colors.red_to_blue, interval=0.001)
         os.utime(os.path.join(msi_path, f'{name}.msi'), (novo_tempo_modificacao, novo_tempo_modificacao))
         Write.Print(f"[+] Data modificada!\n", Colors.red_to_green, interval=0.001)
+
+
+
+
 
 if __name__ == "__main__":
     main()

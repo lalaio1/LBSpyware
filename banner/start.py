@@ -17,6 +17,6 @@ banner = f"""
 """
 
 def print_banner():
-    Write.Print(banner, Colors.yellow_to_red, interval=0.00000000001)
+    Write.Print(banner, Colors.yellow_to_red, interval=0)
 
 print_banner()

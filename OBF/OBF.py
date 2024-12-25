@@ -9,23 +9,26 @@ from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
 Alban_mod = '''
-import discord
+import discord 
 import tempfile
 import os
-import time
-import subprocess
-import pyperclip
-import aiohttp
-import pyautogui
-import requests
-import webbrowser   
-import typing
+import time 
+import subprocess  
+import pyperclip 
+import aiohttp 
+import mss
+import mss.tools
+import array
+import requests  
+import typing 
 import asyncio
+import socket
+from pynput.mouse import Controller, Button
+from pynput.keyboard import Controller, Key
 import io
 import shutil
 import zipfile
 import ctypes
-import socket
 import sys
 import winreg
 import platform
@@ -34,11 +37,12 @@ import qrcode
 import psutil
 import datetime
 import logging
+import string
 import threading
 import random
+import winreg as reg
 import pyttsx3
 import pygetwindow as gw
-import numpy as np
 from pynput import keyboard, mouse
 from ctypes import windll
 from discord.ext import commands
@@ -48,10 +52,12 @@ from pycaw.pycaw import AudioUtilities, ISimpleAudioVolume
 from requests.auth import HTTPBasicAuth, HTTPDigestAuth
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
-from time import sleep
-from typing import Union
 from urllib.parse import urlparse
 import imageio 
+import difflib
+import ssl
+import getmac
+import OpenSSL
 '''
 Decrypt_Func_Script = """
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes

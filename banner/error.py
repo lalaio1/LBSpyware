@@ -14,7 +14,7 @@ banner = f"""
                                             ╚═╝╩╚═╩╚═╚═╝                                
 
 Contact:                                            
-[Discord: https://discordapp.com/users/940247333231280128]                                                                                                                                                          
+[Telegram: https://t.me/lalaio1]                                                                                                                                                          
 """
 
 def print_banner():

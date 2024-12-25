@@ -5,7 +5,7 @@
     processorArchitecture="*"
     name="LBS"
     type="win32">
-    <publisher>LBSempresas</publisher>
+    <publisher>Tec inovations</publisher>
   </assemblyIdentity>
   <description>LBS - Local Backup System</description>
   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">

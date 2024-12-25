@@ -12,27 +12,30 @@ echo                                              / /____\
 echo.
 title Verificando Python...                  
 echo [!] Verificando Python... 
+
+REM Verifica se o Python está instalado e obtém a versão
 python --version >nul 2>&1
 if %errorlevel% neq 0 (
-    echo [x] Python não está instalado. Iniciando instalação...
-    powershell -Command "(New-Object System.Net.WebClient).DownloadFile('https://www.python.org/ftp/python/3.11.7/python-3.11.7-amd64.exe', 'python-installer.exe')"
-    if exist python-installer.exe (
-        echo [i] Instalador baixado com sucesso.
-        start /wait python-installer.exe /quiet InstallAllUsers=1 PrependPath=1 DefaultAllUsersTargetDir=C:\Python3117
-        python --version >nul 2>&1
-        if %errorlevel% neq 0 (
-            echo [x] Falha na instalação do Python.
-            exit /b 1
-        ) else (
-            echo [+] Python instalado com sucesso.
-        )
-        del /q python-installer.exe
-    ) else (
-        echo [x] Falha ao baixar o instalador do Python.
-        exit /b 1
-    )
+    echo [x] Python não está instalado. Por favor, baixe e instale o Python 3.11.9 manualmente.
+    start https://www.python.org/ftp/python/3.11.9/python-3.11.9-amd64.exe
+    exit /b 1
 ) else (
-    echo [+] Python já está instalado.
+    for /f "tokens=2 delims= " %%i in ('python --version') do set PYTHON_VERSION=%%i
+    echo [+] Python versão %PYTHON_VERSION% já está instalado.
+)
+
+REM Verifica se a versão instalada é 3.11.9
+for /f "tokens=1,2 delims=." %%a in ("%PYTHON_VERSION%") do (
+    set MAJOR_VERSION=%%a
+    set MINOR_VERSION=%%b
+)
+
+if "%MAJOR_VERSION%.%MINOR_VERSION%" neq "3.11" (
+    echo [x] Versão do Python instalada não é 3.11.9. Por favor, baixe e instale a versão correta.
+    start https://www.python.org/ftp/python/3.11.9/python-3.11.9-amd64.exe
+    exit /b 1
+) else (
+    echo [+] Versão do Python é 3.11.x.
 )
 cls
 echo [+] Esperando pip 
@@ -44,7 +47,9 @@ echo                                  \_____                    _____/
 echo                                     \___________  ___________/
 echo                                              / /____\ 
 title Verificando pip...
-echo [!] Verificando pip... 
+echo [!] Verificando pip...
+
+REM Verifica se o pip está instalado
 python -m pip --version >nul 2>&1
 if %errorlevel% neq 0 (
     echo [x] pip não está instalado. Iniciando instalação...
@@ -66,6 +71,16 @@ if %errorlevel% neq 0 (
     )
 ) else (
     echo [+] pip já está instalado.
+)
+
+REM Verifica se a versão do pip é a mais recente
+echo [!] Verificando se o pip está atualizado...
+python -m pip install --upgrade pip >nul 2>&1
+if %errorlevel% neq 0 (
+    echo [x] Falha ao atualizar o pip.
+    exit /b 1
+) else (
+    echo [+] pip está atualizado.
 )
 cls
 echo [+] Esperando PATH 
@@ -92,6 +107,30 @@ if %errorlevel% neq 0 (
 echo [+] Python adicionado ao PATH do sistema do usuário.
 echo [!] Todas as configurações foram aplicadas.
 cls 
+
+
+cd banner
+python startb.py 
+cd ..
+echo [!] Verificando ambiente virtual
+if exist "venv\Scripts\activate.bat" (
+    echo [+] Ambiente virtual encontrado.
+    echo [!] Ativando ambiente virtual
+    call venv\Scripts\activate.bat
+    echo [+] Ambiente virtual ativado!
+) else (
+    echo [!] Criando ambiente virtual 
+    python -m venv venv
+    if not exist "venv" (
+        echo [!] Falha ao criar o ambiente virtual. entre em contato com https://t.me/lalaio1 
+        pause
+        exit /b
+    )
+    echo [!] Ativando ambiente virtual
+    call venv\Scripts\activate.bat
+    echo [+] Ambiente virtual ativado!
+)
+
 cd banner
 python startb.py 
 cd ..
@@ -141,6 +180,7 @@ if %errorlevel% neq 0 (
 ) else (
     echo [+] Biblioteca pyinstaller encontrada.
 )
+
 cls
 cd banner
 python start.py
@@ -155,6 +195,21 @@ if %errorlevel% neq 0 (
     echo [+] Biblioteca pygame instalada com sucesso.
 ) else (
     echo [+] Biblioteca pygame encontrada.
+)
+cls
+cd banner
+python start.py
+cd ..
+echo [!] Verificando mss... 
+title Verificando mss...
+python -c "import mss" > nul 2>&1
+if %errorlevel% neq 0 (
+    echo [!] Biblioteca mss nao encontrada.
+    echo [+] Instalando mss...
+    python -m pip install mss > nul
+    echo [+] Biblioteca mss instalada com sucesso.
+) else (
+    echo [+] Biblioteca mss encontrada.
 )
 cls
 cd banner
@@ -275,6 +330,51 @@ if %errorlevel% neq 0 (
     echo [+] Biblioteca psutil instalada com sucesso.
 ) else (
     echo [+] Biblioteca psutil encontrada.
+)
+cls
+cd banner
+python start.py
+cd ..
+echo [!] Verificando a biblioteca imageio...
+title Verificando a biblioteca imageio...
+python -c "import imageio" > nul 2>&1
+if %errorlevel% neq 0 (
+    echo [!] Biblioteca imageio não encontrada.
+    echo [+] Instalando a biblioteca imageio...
+    python -m pip install imageio > nul
+    echo [+] Biblioteca imageio instalada com sucesso.
+) else (
+    echo [+] Biblioteca imageio encontrada.
+)
+cls
+cd banner
+python start.py
+cd ..
+echo [!] Verificando a biblioteca getmac...
+title Verificando a biblioteca getmac...
+python -c "import getmac" > nul 2>&1
+if %errorlevel% neq 0 (
+    echo [!] Biblioteca getmac não encontrada.
+    echo [+] Instalando a biblioteca getmac...
+    python -m pip install getmac > nul
+    echo [+] Biblioteca getmac instalada com sucesso.
+) else (
+    echo [+] Biblioteca getmac encontrada.
+)
+cls
+cd banner
+python start.py
+cd ..
+echo [!] Verificando a biblioteca OpenSSL...
+title Verificando a biblioteca OpenSSL...
+python -c "import OpenSSL" > nul 2>&1
+if %errorlevel% neq 0 (
+    echo [!] Biblioteca OpenSSL não encontrada.
+    echo [+] Instalando a biblioteca OpenSSL...
+    python -m pip install pyOpenSSL > nul
+    echo [+] Biblioteca OpenSSL instalada com sucesso.
+) else (
+    echo [+] Biblioteca OpenSSL encontrada.
 )
 cls
 cd banner
@@ -441,7 +541,6 @@ if %errorlevel% neq 0 (
 ) else (
     echo [+] Biblioteca urllib3 encontrada.
 )
-@echo off
 cls
 cd banner
 python start.py
@@ -453,7 +552,12 @@ if %errorlevel% neq 0 (
     echo [!] Biblioteca pycryptodome não encontrada.
     echo [+] Instalando pycryptodome...
     python -m pip install pycryptodome > nul
-    echo [+] Biblioteca pycryptodome instalada com sucesso.
+    if %errorlevel% neq 0 (
+        echo [x] Falha ao instalar a biblioteca pycryptodome.
+        exit /b 1
+    ) else (
+        echo [+] Biblioteca pycryptodome instalada com sucesso.
+    )
 ) else (
     echo [+] Biblioteca pycryptodome encontrada.
 )
@@ -521,17 +625,22 @@ cls
 cd banner
 python start.py
 cd ..
-echo [!] Verificando a bibilhoteca gputil...
-title Verificando a bibilhoteca gputil...
-python -c "import gputil" > nul 2>&1
+echo [!] Verificando a biblioteca gputil...
+title Verificando a biblioteca gputil...
+python -c "import GPUtil" > nul 2>&1
 if %errorlevel% neq 0 (
     echo [!] Biblioteca gputil não encontrada.
     echo [+] Instalando gputil...
     python -m pip install gputil > nul
-    echo [+] Biblioteca gputil instalada com sucesso.
+    if %errorlevel% neq 0 (
+        echo [x] Falha ao instalar a biblioteca gputil.
+        exit /b 1
+    ) else (
+        echo [+] Biblioteca gputil instalada com sucesso.
+    )
 ) else (
     echo [+] Biblioteca gputil encontrada.
-)       
+)
 cls
 cd banner
 python start.py

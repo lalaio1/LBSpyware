@@ -30,7 +30,7 @@ def print_deintro():
 
 
                                                                                                                                                             
-                      [Discord: https://discordapp.com/users/940247333231280128]        
+                      [Telegram: https://t.me/lalaio1]        
                       [github: https://github.com/lalaio1] 
                       [repositorio: https://github.com/lalaio1/LBSpyware]  
                                                                                                                                                                                                                                                                                                                                                                                                                               
