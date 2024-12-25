@@ -32,6 +32,11 @@ a op full e de todos os comandos
 a op simpol e com poucos comandos uteis e basicos para menor detecção (detecção quase nula)
 pocivel script para opção simpoll:
 
+O script depois de buildar algum executavel ele nao se limpa 
+ele nao limpa o .spec gerado 
+ele nao limpa a build 
+a dist ele nao ira limpar, ele so ira mover o novo executavel para ela sem excluir nada de dentro
+
 
 
 
