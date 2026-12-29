@@ -1,9 +1,8 @@
-### ⚠ Aviso1:
+# DESCONTINUADA
+
+### ⚠ Aviso:
 
 > O LBSpyware é uma ferramenta projetada para operar em sistemas Windows, oferecendo funcionalidades de administração remota através de um bot do Discord. Abaixo, você encontrará instruções sobre como usar e configurar o LBSpyware em um ambiente Windows.
-
-### ⚠ Aviso2:
-> Esta ferramenta esta descntinuada
 
 --- 
 
